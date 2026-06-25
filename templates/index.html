@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predicción de Consumo Energético - Appliances</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f3f6fb;
+      margin: 0;
+      padding: 40px 16px;
+      color: #1f2d3d;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+      padding: 32px 36px;
+    }
+    h1 {
+      font-size: 24px;
+      color: #1f3864;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      color: #5a6b7d;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+    .field { display: flex; flex-direction: column; }
+    label { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #2e5c8a; }
+    input[type="number"] {
+      padding: 9px 10px;
+      border: 1px solid #cfd8e3;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    input[type="number"]:focus { outline: none; border-color: #2e5c8a; }
+    .actions { grid-column: 1 / -1; margin-top: 8px; }
+    button {
+      background: #2e5c8a;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover { background: #244a70; }
+    .result {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      padding: 18px;
+      border-radius: 8px;
+      background: #eaf3ea;
+      border: 1px solid #b7dab7;
+      text-align: center;
+    }
+    .result .value { font-size: 28px; font-weight: 700; color: #1f7a3d; }
+    .error {
+      grid-column: 1 / -1;
+      padding: 14px;
+      border-radius: 8px;
+      background: #fbeaea;
+      border: 1px solid #e3a8a8;
+      color: #8a2c2c;
+    }
+    .meta { grid-column: 1 / -1; font-size: 12px; color: #8a98a8; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Predicción de Consumo de Electrodomésticos</h1>
+    <p class="subtitle">Modelo: {{ model_name }} &middot; Escenario: {{ scenario }}</p>
+
+    <form method="POST">
+      {% for name in fields %}
+      <div class="field">
+        <label for="{{ name }}">{{ field_info[name]['label'] }}</label>
+        <input type="number" step="any" name="{{ name }}" id="{{ name }}"
+               min="{{ field_info[name]['min'] }}" max="{{ field_info[name]['max'] }}"
+               value="{{ input_values[name] }}" required>
+      </div>
+      {% endfor %}
+
+      <div class="actions">
+        <button type="submit">Predecir consumo</button>
+      </div>
+
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %}
+
+      {% if prediction is not none %}
+      <div class="result">
+        Consumo estimado de electrodomésticos<br>
+        <span class="value">{{ prediction }} Wh</span>
+      </div>
+      {% endif %}
+
+      <div class="meta">Proyecto CRISP-DM &mdash; Appliances Energy Prediction</div>
+    </form>
+  </div>
+</body>
+</html>
